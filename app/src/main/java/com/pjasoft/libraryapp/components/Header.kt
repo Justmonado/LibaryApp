@@ -29,9 +29,9 @@ import coil3.compose.AsyncImage
 
 @Composable
 fun Header(innerPadding: PaddingValues){
-    // Header
     val colors = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -51,7 +51,7 @@ fun Header(innerPadding: PaddingValues){
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = "Hola Juan",
+                    text = "Hola Soots",
                     color = colors.onPrimary,
                     style = typography.headlineSmall
                 )
@@ -62,19 +62,19 @@ fun Header(innerPadding: PaddingValues){
                 )
             }
             IconButton(
-                onClick = {  },
+                onClick = { },
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(colors.tertiary)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Search,
+                    imageVector = Icons.Filled.Search,
                     contentDescription = "search",
                     tint = colors.onPrimary
                 )
             }
             IconButton(
-                onClick = {  },
+                onClick = { },
                 modifier = Modifier
                     .padding(start = 10.dp)
                     .clip(CircleShape)
@@ -126,7 +126,7 @@ fun Header(innerPadding: PaddingValues){
                 )
                 Row(
                     modifier = Modifier.border(
-                        1.dp,
+                        width = 1.dp,
                         colors.secondary,
                         RoundedCornerShape(5.dp)
                     )
@@ -137,6 +137,5 @@ fun Header(innerPadding: PaddingValues){
                 }
             }
         }
-
     }
 }
