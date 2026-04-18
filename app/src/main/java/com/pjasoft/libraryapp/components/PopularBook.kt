@@ -1,6 +1,7 @@
 package com.pajasoft.libraryapp.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,13 +23,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
 import com.pjasoft.libraryapp.Book
 import com.pjasoft.libraryapp.books
 import com.pjasoft.libraryapp.ui.theme.LibraryAppTheme
 
 @Composable
-fun PopularBook (book: Book){
+fun PopularBook (book: Book, navController: NavController
+){
     Box(
         modifier = Modifier
             .padding(end = 10.dp)
@@ -36,6 +40,9 @@ fun PopularBook (book: Book){
             .height(200.dp)
             .clip(shape = RoundedCornerShape(20.dp))
             .background(color = MaterialTheme.colorScheme.tertiary)
+            .clickable{
+                navController.navigate(route = "books/${book.id}")
+            }
     ) {
         Text(
             text = book.title.take(2).uppercase(),
@@ -80,7 +87,8 @@ fun PopularBook (book: Book){
 fun PopularBookPreview(){
     LibraryAppTheme {
         PopularBook(
-            book = books[1]
+            book = books[1],
+            navController = rememberNavController()
         )
     }
 }

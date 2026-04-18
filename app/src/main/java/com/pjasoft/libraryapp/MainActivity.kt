@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pjasoft.libraryapp.screens.BookDetailScreen
 import com.pjasoft.libraryapp.screens.BooksScreen
+import com.pjasoft.libraryapp.screens.CounterScreen
 import com.pjasoft.libraryapp.ui.theme.LibraryAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
                         navController = navController
                     ){
                         composable(route = "books"){
-                            BooksScreen(innerPadding)
+                            BooksScreen(innerPadding, navController)
                         }
                         composable(route = "books/{id}",
                             arguments = listOf(
@@ -46,9 +46,12 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                         {   backStack ->
-                            val id = backStack.arguments?.getInt("id")
+                            val id = backStack.arguments?.getInt("id") ?: 0
 
-                            BookDetailScreen()
+                            BookDetailScreen(id)
+                        }
+                        composable (route = "counter"){
+                            CounterScreen()
                         }
                     }
 
